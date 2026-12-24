@@ -12,7 +12,7 @@ You need at least one AI CLI installed. Pick whichever you have a subscription f
 
 | Provider | Install | Auth |
 |----------|---------|------|
-| **Gemini** | `npm install -g @anthropic-ai/gemini-cli` | Google AI Studio login |
+| **Gemini** | `npm install -g @google/gemini-cli` | Google AI Studio login |
 | **Claude** | `npm install -g @anthropic-ai/claude-code` | Anthropic Max subscription |
 | **Codex** | `npm install -g @openai/codex` | OpenAI subscription |
 

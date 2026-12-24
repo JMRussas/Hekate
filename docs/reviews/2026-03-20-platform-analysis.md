@@ -1,5 +1,13 @@
 # Hekate Platform Analysis — 2026-03-20
 
+> **Status, 2026-12-24.** Historical self-review kept for the record; the body
+> below is unchanged. Item 1 is addressed: Hades requires a bearer token on
+> every route except `GET /health` and binds to loopback by default
+> ([hades/README.md](../../hades/README.md)). Item 2 is reduced: the LLM
+> gateway binds to loopback by default and no longer allows every CORS origin,
+> but it still has no authentication and must stay on its host. The other
+> items have not been re-audited.
+
 Hekate analyzing itself. Six components, ~127k lines of code, 97k Python / 13k C# / 16k TypeScript.
 
 ---
