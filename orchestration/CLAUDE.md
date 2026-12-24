@@ -156,7 +156,7 @@ docker run -p 5200:5200 -v ./config.json:/app/config.json orchestration
 - **Git integration**: per-project via `repo_path` (the "working directory"). `GitService` wraps subprocess via `asyncio.to_thread()`. Review cycle auto-commits approved code and creates PRs at wave boundaries. The working directory is the primary anchor when creating a project.
 - **Planning rigor**: L0 (roadmap — high-level epics), L1 (quick — flat task list), L2 (standard — phases + questions), L3 (thorough — phases + risk + test strategy). L0 epics decompose into research tasks; each can be expanded into a new L2 project via `POST /api/tasks/{id}/expand`.
 - **Context store integration**: `context_store_client.py` provides a shared httpx client with circuit breaker (5 failures → 60s cooldown). Used by enrichment (pre-dispatch context injection) and telemetry (post-completion outcome tracking). Fails silently — never blocks task execution.
-- **Tests**: Backend: pytest-asyncio (auto mode), 797 tests. Frontend: vitest + @testing-library/react, 211 tests. Load tests: 7 (excluded from CI via `slow` marker)
+- **Tests**: Backend: pytest-asyncio (auto mode). Frontend: vitest + @testing-library/react. Load tests are excluded from CI via the `slow` marker. Take counts from the run for the revision under review.
 
 ## Git Workflow
 
@@ -189,7 +189,7 @@ pytest, pytest-asyncio, pytest-cov
 - Python 3.11+, Node.js 18+
 - ANTHROPIC_API_KEY env var optional — when not set, haiku/sonnet tasks route through Claude Code CLI
 - CLI tools: `claude` (Claude Code), `gemini` (Gemini CLI), `codex` (Codex CLI) — all on PATH
-- Ollama at localhost:11434 and 192.168.1.164:11434
-- ComfyUI at localhost:8188 and 192.168.1.164:8188
+- Ollama at localhost:11434 (additional hosts via config)
+- ComfyUI at localhost:8188
 - Context Store API at localhost:5102 (optional — enrichment/telemetry degrade gracefully)
 - RAG DBs at noz-rag/data/ and verse-rag/data/

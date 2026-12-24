@@ -19,7 +19,7 @@ are local to each installation.
 - [Inspect the October 6 execution-ledger assessment](context-store/plans/015-execution-ledger-inventory.md).
 - [Review managed plan contracts](context-store/plans/012-plan-node-contracts-v1.md)
   and [open issues](context-store/plans/037-open-issues-register.md).
-- [Read the ChatAgent integration boundary](CHATAGENT-INTEGRATION-HANDOFF.md).
+- [Read the ChatAgent integration boundary](docs/handoffs/CHATAGENT-INTEGRATION-HANDOFF.md).
 
 ## What the system does
 
@@ -58,7 +58,7 @@ installation. Newer managed-plan validation is documented separately under
 | `prototypes/`, `superset/` | Exploratory interfaces and supporting experiments            |
 
 [CLAUDE.md](CLAUDE.md) provides development and deployment notes;
-[ANALYSIS.md](ANALYSIS.md) records an earlier architecture review. Historical
+[docs/reviews/2026-03-20-platform-analysis.md](docs/reviews/2026-03-20-platform-analysis.md) records a March 2026 self-review with a dated remediation note. Historical
 validation fixtures retain their original host paths and measured bytes. They
 are evidence, not installation defaults.
 
@@ -118,6 +118,11 @@ NSSM is absent from the service's PATH. Optional local conversation mining reads
 only directories explicitly listed in `HEKATE_CLAUDE_LOG_DIRS`, separated by the
 platform's path separator. Machine-local settings, generated plans, SQLite runtime
 data and learned conversation exports are ignored by Git.
+
+The Hades admin service requires a bearer token (`HADES_TOKEN`) on every route
+except its health check and listens on loopback unless `HADES_BIND` is set. The
+LLM gateway also binds to loopback by default and has no authentication of its
+own, so it stays on the host that runs it. See [hades/README.md](hades/README.md).
 
 ## License
 

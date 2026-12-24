@@ -13,7 +13,9 @@ import os
 import shutil
 import sys
 
-SISYPHUS_IP = "192.168.1.164"
+SISYPHUS_IP = os.environ.get("HEKATE_ENGINE_HOST", "")
+if not SISYPHUS_IP:
+    sys.exit("Set HEKATE_ENGINE_HOST to the address of the machine running the Hekate engine")
 HEKATE_ENGINE_URL = f"http://{SISYPHUS_IP}:5200"
 
 # Find the Hekate repo on this machine

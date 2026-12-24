@@ -27,7 +27,7 @@
   "ollama": {
     "hosts": {
       "local": "http://localhost:11434",
-      "server": "http://192.168.1.154:11434"
+      "server": "http://localhost:11434"
     },
     "default_model": "qwen3.5:latest",
     "embed_model": "nomic-embed-text",
@@ -37,7 +37,7 @@
   "comfyui": {
     "hosts": {
       "local": "http://localhost:8188",
-      "server": "http://192.168.1.154:8188"
+      "server": "http://localhost:8188"
     },
     "poll_interval": 2.0,
     "timeout": 300,

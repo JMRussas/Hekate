@@ -40,6 +40,11 @@ from sessions import get_or_create, close_session, run_cleanup_loop
 # ---------------------------------------------------------------------------
 
 PORT = int(os.environ.get("LLM_GATEWAY_PORT", "5210"))
+# Loopback by default: the gateway has no authentication of its own, so it must
+# not be reachable from other hosts. Set LLM_GATEWAY_BIND deliberately.
+BIND_HOST = os.environ.get("LLM_GATEWAY_BIND", "127.0.0.1")
+# Browser origins allowed to call the API, comma-separated. None by default.
+CORS_ORIGINS = [o.strip() for o in os.environ.get("LLM_GATEWAY_CORS_ORIGINS", "").split(",") if o.strip()]
 
 logging.basicConfig(
     level=logging.INFO,
@@ -273,7 +278,7 @@ async def lifespan(app: FastAPI):
     # Start idle session cleanup background task
     cleanup_task = asyncio.create_task(run_cleanup_loop())
 
-    logger.info("LLM Gateway ready on port %d", PORT)
+    logger.info("LLM Gateway ready on %s:%d", BIND_HOST, PORT)
     yield
 
     cleanup_task.cancel()
@@ -281,7 +286,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="LLM Gateway", lifespan=lifespan)
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_methods=["*"], allow_headers=["*"])
 
 
 @app.get("/ping")
@@ -511,4 +516,4 @@ async def conversation_ws(websocket: WebSocket):
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=PORT)
+    uvicorn.run(app, host=BIND_HOST, port=PORT)

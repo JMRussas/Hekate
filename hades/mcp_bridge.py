@@ -15,6 +15,7 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 
 HADES_URL = os.environ.get("HADES_URL", "http://localhost:5201")
+HADES_TOKEN = os.environ.get("HADES_TOKEN", "")
 _PORT = int(os.environ.get("MCP_PORT", "0"))
 
 mcp = FastMCP("hades", port=_PORT) if _PORT else FastMCP("hades")
@@ -23,7 +24,8 @@ logging.basicConfig(level=logging.INFO, format="%(name)s | %(message)s")
 
 
 def _client() -> httpx.Client:
-    return httpx.Client(base_url=HADES_URL, timeout=httpx.Timeout(630.0))
+    headers = {"Authorization": f"Bearer {HADES_TOKEN}"} if HADES_TOKEN else {}
+    return httpx.Client(base_url=HADES_URL, timeout=httpx.Timeout(630.0), headers=headers)
 
 
 # ---------------------------------------------------------------------------

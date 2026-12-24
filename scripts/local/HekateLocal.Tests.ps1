@@ -166,13 +166,13 @@ Describe 'HekateLocal launcher' {
         }
 
         It 'refuses a non-loopback database host' {
-            $cfg = New-TestConfig; Reset-World $cfg; $cfg.DbHost = '192.168.1.164'
+            $cfg = New-TestConfig; Reset-World $cfg; $cfg.DbHost = '192.0.2.10'
             { Start-HekateLocal -Config $cfg } | Should Throw 'not loopback'
             $global:HL.Calls.Count | Should Be 0
         }
 
         It 'rejects a password that could inject connection-string keys' {
-            $cfg = New-TestConfig; Reset-World $cfg; $cfg.PgPassword = 'x;Host=192.168.1.164'
+            $cfg = New-TestConfig; Reset-World $cfg; $cfg.PgPassword = 'x;Host=192.0.2.10'
             { Start-HekateLocal -Config $cfg } | Should Throw 'HEKATE_LOCAL_PG_PASSWORD may only contain'
             $global:HL.Calls.Count | Should Be 0
         }

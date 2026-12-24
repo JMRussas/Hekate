@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import httpx
 
-from gods.demigod import Role, State, Action, LLMConfig, RunContext
+from gods.demigod import Role, State, Action, LLMConfig, RunContext, hades_headers
 
 
 # ---------------------------------------------------------------------------
@@ -27,7 +27,7 @@ from gods.demigod import Role, State, Action, LLMConfig, RunContext
 async def gather_overview(ctx: RunContext) -> dict:
     """Get all services with status. The demigod sees a clean summary."""
     try:
-        async with httpx.AsyncClient(timeout=30.0) as client:
+        async with httpx.AsyncClient(timeout=30.0, headers=hades_headers()) as client:
             resp = await client.get(f"{ctx.hades_url}/services")
             resp.raise_for_status()
             data = resp.json()

@@ -96,7 +96,7 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
-        policy.WithOrigins("http://localhost:5179", "http://192.168.1.164:5179")
+        policy.WithOrigins("http://localhost:5179", "http://127.0.0.1:5179")
               .AllowAnyHeader()
               .AllowAnyMethod());
 });

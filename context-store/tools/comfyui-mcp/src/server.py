@@ -35,7 +35,7 @@ START_TIME = datetime.now(timezone.utc)
 
 # --- Configuration ---
 
-COMFYUI_URL = os.environ.get("COMFYUI_URL", "http://192.168.1.164:8188")
+COMFYUI_URL = os.environ.get("COMFYUI_URL", "http://localhost:8188")
 WORKFLOWS_DIR = os.environ.get(
     "COMFYUI_WORKFLOWS_DIR",
     str(Path(__file__).parent / "workflows"),

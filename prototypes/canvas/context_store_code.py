@@ -10,7 +10,7 @@ from typing import Optional
 import httpx
 
 
-DEFAULT_CTX_STORE = os.environ.get("CTX_STORE_URL", "http://192.168.1.164:5102")
+DEFAULT_CTX_STORE = os.environ.get("CTX_STORE_URL", "http://localhost:5102")
 
 
 @dataclass

@@ -1,9 +1,9 @@
 # Hekate
 
-Chat/context/provider work: read [CHAT-CONSOLIDATION.md](CHAT-CONSOLIDATION.md)
+Chat/context/provider work: read [CHAT-CONSOLIDATION.md](docs/handoffs/CHAT-CONSOLIDATION.md)
 before adding overlapping functionality shared with Iris and ChatAgent.
 For the current implementation contracts and acceptance matrix, follow
-[CHATAGENT-INTEGRATION-HANDOFF.md](CHATAGENT-INTEGRATION-HANDOFF.md)
+[CHATAGENT-INTEGRATION-HANDOFF.md](docs/handoffs/CHATAGENT-INTEGRATION-HANDOFF.md)
 (ChatRuntime source checkpoint `4eb88fd`, updated 2026-09-28).
 
 Unified AI agent platform: gods pipeline (event-driven task execution) + orchestration backend (API + DB + dashboard) + context store (agent memory) + admin service (infra). Six components, one repo.
@@ -45,6 +45,8 @@ The deploy handler (`hades/server.py`):
 9. Python syntax check on all `.py` files
 10. Starts all NSSM services + health checks
 
+Hades requires `Authorization: Bearer $HADES_TOKEN` on every route except `GET /health` and listens on loopback unless `HADES_BIND` is set; see [hades/README.md](hades/README.md).
+
 **After any code change**, run the full deploy. No shortcuts — partial deploys cause stale code.
 
 ## NSSM Services
@@ -59,7 +61,7 @@ All services run via NSSM from `C:\Hekate`, **not** from the source repo.
 | HekatePythonWorker | `HekateMcp.Worker.Python.exe` | 9200 | Jedi worker (internal, not client-facing) |
 | HekateTypeScriptWorker | similar | 9202 | TS worker (internal) |
 | HekateCppWorker | similar | 9201 | C++ worker (internal) |
-| HekateAdmin | Python 3.14 `server.py` | 5201 | Hades — admin service. Needs `PATH` with nssm + python |
+| HekateAdmin | Python 3.14 `server.py` | 5201 | Hades — admin service. Needs `PATH` with nssm + python, and `HADES_TOKEN` |
 | HekateLLMGateway | Python 3.11 `server.py` | 5210 | LLM proxy — LocalSystem with an explicitly configured CLI user profile |
 | HekateHadesMcp | Python 3.11 `mcp_bridge.py` | 5211 | Hades MCP bridge (SSE transport) |
 | HekatePrometheusMcp | Python 3.11 `prometheus_mcp.py` | 5212 | Project/task management MCP (SSE transport) |
@@ -200,7 +202,7 @@ Read **on-demand** when working in the relevant area.
 | Context Store API | 5102 | `CODESTORAGE_CONNSTR` env var |
 | Context Store UI | 5179 | Vite dev server |
 | Hekate Engine (gods pipeline + API) | 5200 | SQLite DB |
-| Hades (admin) | 5201 | `HEKATE_ROOT`, `HEKATE_SOURCE` env vars |
+| Hades (admin) | 5201 | `HEKATE_ROOT`, `HEKATE_SOURCE`, `HADES_TOKEN`, `HADES_BIND` env vars |
 | hekate-mcp (code analysis) | 5110 | NSSM `HekateServer`, HTTP MCP transport |
 | LLM Gateway | 5210 | NSSM `HekateLLMGateway` |
 | Hades MCP | 5211 | SSE transport |

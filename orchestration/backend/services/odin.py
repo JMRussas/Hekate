@@ -547,8 +547,8 @@ class Odin:
             "temperature": 0.3,
         }
 
-        # Prefer Gungnir (4090, full VRAM), fall back to Sisyphus (3090)
-        ollama_hosts = ["http://192.168.1.164:11434", OLLAMA_URL]
+        # Try the configured hosts in order (odin.ollama_hosts), then OLLAMA_URL
+        ollama_hosts = list(dict.fromkeys([*cfg("odin.ollama_hosts", []), OLLAMA_URL]))
         resp = None
         async with httpx.AsyncClient(timeout=180) as client:
             for host in ollama_hosts:
