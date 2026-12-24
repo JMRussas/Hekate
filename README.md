@@ -12,6 +12,12 @@ Built by [Justin M Russas](https://github.com/JMRussas). The source on `main` in
 the current committed implementation. Deployment configuration and runtime data
 are local to each installation.
 
+Two GitHub identities appear in the history. The second account, `kmgsparkly53`,
+was set up and operated by the maintainer to exercise more than one agent and
+more than one account committing to the same repository. Its commits are
+agent-generated work that was reviewed and integrated here, not a second
+contributor.
+
 ## Start here
 
 - [Run the supported local plan-only profile](scripts/local/README.md).
