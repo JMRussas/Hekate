@@ -634,7 +634,7 @@ class TestEmbeddingIntegration:
         """Embedding POST goes to the first Ollama host in OLLAMA_HOSTS."""
         from backend.services.telemetry_feedback import push_execution_outcome
 
-        custom_ollama = "http://192.168.1.164:11434"
+        custom_ollama = "http://192.0.2.10:11434"
         captured_url = {}
 
         async def _post(url, *, json, **kwargs):

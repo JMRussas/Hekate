@@ -177,7 +177,7 @@ LLM_GATEWAY_URL = cfg("llm_gateway.url", "http://localhost:5210")
 MODEL_PRICING = cfg("model_pricing", {})
 
 # Hekate MCP (code analysis)
-HEKATE_MCP_URL = cfg("hekate_mcp.url", "http://192.168.1.164:5110")
+HEKATE_MCP_URL = cfg("hekate_mcp.url", "http://localhost:5110")
 HEKATE_MCP_TIMEOUT = cfg("hekate_mcp.timeout", 60.0)
 HEKATE_MCP_DEFAULT_PROJECT = cfg("hekate_mcp.default_project", "")
 

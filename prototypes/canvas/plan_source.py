@@ -19,7 +19,7 @@ from graph import Graph, NodeKind, NodeStatus
 from source import CanvasSource
 
 
-DEFAULT_CTX_STORE = os.environ.get("CTX_STORE_URL", "http://192.168.1.164:5102")
+DEFAULT_CTX_STORE = os.environ.get("CTX_STORE_URL", "http://localhost:5102")
 
 
 _STATUS_MAP = {

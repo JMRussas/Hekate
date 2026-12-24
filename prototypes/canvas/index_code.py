@@ -20,7 +20,7 @@ from pathlib import Path
 import httpx
 
 
-DEFAULT_CTX_STORE = os.environ.get("CTX_STORE_URL", "http://192.168.1.164:5102")
+DEFAULT_CTX_STORE = os.environ.get("CTX_STORE_URL", "http://localhost:5102")
 DEFAULT_NAME = "DungeonCrawl"
 DEFAULT_ROOT = os.environ.get("CANVAS_SOURCE_ROOT", ".")
 

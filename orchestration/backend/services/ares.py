@@ -26,7 +26,7 @@ from backend.services.context_store_client import ContextStoreClient
 
 logger = structlog.get_logger("orchestration.ares")
 
-HEKATE_MCP_URL = cfg("hekate_mcp.url", "http://192.168.1.164:5110")
+HEKATE_MCP_URL = cfg("hekate_mcp.url", "http://localhost:5110")
 HEKATE_MCP_DEEP_TIMEOUT = 5.0  # seconds — fast fail if hekate-mcp is down
 
 # ---------------------------------------------------------------------------

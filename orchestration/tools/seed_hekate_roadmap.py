@@ -9,7 +9,7 @@
 #  Usage:
 #    python orchestration/tools/seed_hekate_roadmap.py              # seed into context store
 #    python orchestration/tools/seed_hekate_roadmap.py --dry-run    # print node tree without inserting
-#    python orchestration/tools/seed_hekate_roadmap.py --base-url http://192.168.1.164:5102
+#    python orchestration/tools/seed_hekate_roadmap.py --base-url http://localhost:5102
 #
 #  Depends on: Context store REST API (POST /api/projects, /api/project/{id}/nodes, /api/node/{id}/children)
 #  Used by:    manual invocation

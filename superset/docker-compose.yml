@@ -9,7 +9,7 @@ services:
       - /c/Hekate/orchestration/data:/data:ro
       - superset_home:/app/superset_home
     environment:
-      - SUPERSET_SECRET_KEY=hekate-superset-dev-key
+      - SUPERSET_SECRET_KEY=${SUPERSET_SECRET_KEY:?set SUPERSET_SECRET_KEY in the environment or a .env file}
     restart: unless-stopped
 
 volumes:
