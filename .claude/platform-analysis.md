@@ -396,7 +396,7 @@ Neural Roguelike cost $20.28 with no enforcement. Tyche tracks but doesn't gate.
 All MCP bridges (Hades, Prometheus, Agent Context) use SSE transport with **no persistent connection** to backends. Each tool invocation creates a fresh HTTP client — no connection pooling. If backend is down, tools fail silently.
 
 ### Security
-- Hades: No auth on any endpoint, CORS wide-open (`allow_origins=["*"]`), arbitrary command execution via /exec as LocalSystem
+- Hades: bearer-token auth (`HADES_TOKEN`, fail-closed) and loopback bind by default since 2026-12; `/exec` still runs arbitrary commands as LocalSystem for authenticated callers
 - LLM Gateway: Optional bearer tokens
 - Prometheus MCP: Optional auth (admin@local.dev default)
 - Context store MCP: Direct DB access (no auth layer)

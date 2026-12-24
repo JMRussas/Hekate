@@ -106,9 +106,11 @@ _config: GodConfig = GodConfig()  # default admin, overwritten by main()
 
 
 def _hades() -> httpx.Client:
+    token = os.environ.get("HADES_TOKEN", "")
     return httpx.Client(
         base_url=_config.hades_url,
         timeout=httpx.Timeout(630.0),
+        headers={"Authorization": f"Bearer {token}"} if token else {},
     )
 
 

@@ -4,9 +4,14 @@ Hades — privileged admin service for the Hekate production environment.
 
 Runs as an NSSM service (HekateAdmin) under LocalSystem, exposing
 service management, deployment, and log tailing via HTTP on port 5201.
+
+Every route except GET /health requires "Authorization: Bearer <HADES_TOKEN>".
+The service binds to loopback unless HADES_BIND says otherwise. README.md in
+this directory describes the security model.
 """
 
 import asyncio
+import hmac
 import json
 import logging
 import os
@@ -18,8 +23,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from typing import Optional
 
@@ -33,6 +39,14 @@ APP_START_TIME = time.monotonic()
 HEKATE_ROOT = Path(os.environ.get("HEKATE_ROOT", "C:/Hekate"))
 SOURCE_ROOT = Path(os.environ.get("HEKATE_SOURCE", str(Path(__file__).resolve().parents[1])))
 PORT = int(os.environ.get("ADMIN_MCP_PORT", "5201"))
+
+# Security. With no token configured the service answers 503 to everything
+# except GET /health, so a missing setting fails closed rather than open.
+HADES_TOKEN = os.environ.get("HADES_TOKEN", "")
+# Loopback by default. Set HADES_BIND=0.0.0.0 only together with HADES_TOKEN.
+BIND_HOST = os.environ.get("HADES_BIND", "127.0.0.1")
+# Browser origins allowed to call the API, comma-separated. None by default.
+CORS_ORIGINS = [o.strip() for o in os.environ.get("HADES_CORS_ORIGINS", "").split(",") if o.strip()]
 
 # Service registry — loaded from services.json, with hardcoded fallback
 SERVICES_FILE = Path(__file__).parent / "services.json"
@@ -298,7 +312,11 @@ async def _health_check(url: str, timeout: float = 3.0) -> dict:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    log.info("Hades starting on port %d", PORT)
+    log.info("Hades starting on %s:%d", BIND_HOST, PORT)
+    if HADES_TOKEN:
+        log.info("Auth: bearer token required on every route except GET /health")
+    else:
+        log.warning("Auth: HADES_TOKEN is not set; every route except GET /health answers 503")
     log.info("HEKATE_ROOT: %s", HEKATE_ROOT)
     log.info("SOURCE_ROOT: %s", SOURCE_ROOT)
     yield
@@ -313,10 +331,37 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=CORS_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+def _authorized(request: Request) -> bool:
+    """True when the request carries the configured bearer token."""
+    scheme, _, token = request.headers.get("authorization", "").partition(" ")
+    return scheme.lower() == "bearer" and hmac.compare_digest(
+        token.strip().encode("utf-8"), HADES_TOKEN.encode("utf-8")
+    )
+
+
+@app.middleware("http")
+async def require_token(request: Request, call_next):
+    """Gate every route except GET /health (and CORS preflight) behind the token."""
+    if request.method == "OPTIONS" or (request.method == "GET" and request.url.path == "/health"):
+        return await call_next(request)
+    if not HADES_TOKEN:
+        return JSONResponse(
+            {"detail": "Hades is locked: set HADES_TOKEN in the service environment to enable the admin API"},
+            status_code=503,
+        )
+    if not _authorized(request):
+        return JSONResponse(
+            {"detail": "Missing or invalid bearer token"},
+            status_code=401,
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return await call_next(request)
 
 
 # ---------------------------------------------------------------------------
@@ -369,7 +414,7 @@ class CreateServiceRequest(BaseModel):
 
 @app.get("/health")
 async def health():
-    return {"status": "ok", "service": "hades", "port": PORT}
+    return {"status": "ok", "service": "hades", "port": PORT, "auth": "token" if HADES_TOKEN else "locked"}
 
 
 @app.get("/api/health/detailed", response_model=DetailedHealthResponse)
@@ -988,4 +1033,4 @@ async def system_info():
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=PORT, log_level="info")
+    uvicorn.run(app, host=BIND_HOST, port=PORT, log_level="info")

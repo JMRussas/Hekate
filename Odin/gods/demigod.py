@@ -22,6 +22,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 import time
 from dataclasses import dataclass, field
 from typing import Any, Callable, Awaitable
@@ -33,6 +34,12 @@ logger = logging.getLogger("gods.demigod")
 # Default gateway URL — the single LLM entry point
 LLM_GATEWAY_URL = "http://localhost:5210"
 HADES_URL = "http://localhost:5201"
+
+
+def hades_headers() -> dict[str, str]:
+    """Bearer-token header for Hades from HADES_TOKEN; empty when unset."""
+    token = os.environ.get("HADES_TOKEN", "")
+    return {"Authorization": f"Bearer {token}"} if token else {}
 
 
 # ---------------------------------------------------------------------------
@@ -298,7 +305,7 @@ async def _call_hades(tool: str, args: dict, base_url: str) -> dict:
     timeout = 330.0 if tool == "deploy" else 60.0
 
     try:
-        async with httpx.AsyncClient(timeout=timeout) as client:
+        async with httpx.AsyncClient(timeout=timeout, headers=hades_headers()) as client:
             if method == "GET":
                 params = {k: v for k, v in args.items()
                           if f"{{{k}}}" not in path_tpl}
