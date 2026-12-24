@@ -161,12 +161,12 @@ docker run -p 5200:5200 \
 ### Tests
 
 ```bash
-# Backend (443 tests, 86% coverage)
+# Backend
 pip install -r requirements-dev.txt
 python -m pytest tests/                     # all tests
 python -m pytest tests/ --cov=backend       # with coverage
 
-# Frontend (135 tests)
+# Frontend
 cd frontend && npm test
 ```
 
@@ -444,4 +444,4 @@ ruff check backend/
 
 ## License
 
-[AGPL-3.0-or-later](LICENSE)
+[AGPL-3.0-or-later](../LICENSE)
